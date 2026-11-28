@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velvet &amp; Vibe</title>
+<meta name="description" content="Velvet & Vibe – svensk design sedan 2026. Egendesignade kepsar, mössor, bälten och hoodies.">
+<link rel="icon" href="bilder/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0b0a; --bg-2:#151311; --card:#1b1916; --line:#2c2823;
+    --gold:#c9a96e; --gold-2:#e3cc9b; --cream:#efe6d6; --muted:#a59c8c; --white:#fff;
+    --serif:'Cinzel', Georgia, serif; --sans:'Inter', system-ui, sans-serif;
+    --wrap:1240px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--cream);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 16px}
+  .serif{font-family:var(--serif);letter-spacing:.08em}
+  .icon{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+  /* USP-bar */
+  .usp{background:var(--gold);color:#17130c;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+  .usp ul{list-style:none;display:flex;justify-content:center;gap:40px;padding:9px 16px;flex-wrap:wrap}
+  .usp li{display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .usp .icon{width:15px;height:15px;stroke-width:2}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:40;background:rgba(12,11,10,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px}
+  nav.main{display:flex;gap:28px;white-space:nowrap;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+  nav.main a{position:relative;padding:6px 0}
+  nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .25s}
+  nav.main a:hover::after{transform:scaleX(1)}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo img{width:62px;height:62px}
+  .logo span{font-family:var(--serif);font-size:20px;letter-spacing:.2em;color:var(--gold-2)}
+  .tools{display:flex;justify-content:flex-end;gap:16px;align-items:center}
+  .tools a{display:grid;place-items:center;transition:color .2s}
+  .tools a:hover{color:var(--gold)}
+  .burger{display:none}
+
+  /* Hero */
+  .hero{position:relative;min-height:560px;display:grid;grid-template-columns:1.05fr 1fr;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero-text{display:flex;flex-direction:column;justify-content:center;padding:64px max(16px, calc((100vw - var(--wrap))/2 + 16px));padding-right:48px;background:radial-gradient(ellipse at 20% 30%, #241f17 0%, var(--bg) 70%)}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+  .hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,5vw,62px);line-height:1.08;letter-spacing:.04em;margin:18px 0 18px;color:var(--white)}
+  .hero h1 em{font-style:normal;color:var(--gold-2)}
+  .hero p{color:var(--muted);max-width:460px;font-size:16px}
+  .btns{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 28px;font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--gold);transition:.2s}
+  .btn .icon{width:17px;height:17px}
+  .btn-gold{background:var(--gold);color:#17130c}
+  .btn-gold:hover{background:var(--gold-2);border-color:var(--gold-2)}
+  .btn-ghost{color:var(--gold-2)}
+  .btn-ghost:hover{background:rgba(201,169,110,.1)}
+  .hero-img{position:relative}
+  .hero-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05)}
+  .hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,transparent 30%)}
+  .hero-img img.hero-seal{position:absolute;right:28px;bottom:28px;width:120px;height:120px;z-index:2;filter:drop-shadow(0 8px 24px rgba(0,0,0,.6))}
+
+  /* Sektioner */
+  section{padding:72px 0}
+  .sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:32px}
+  .sec-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(22px,3vw,30px);letter-spacing:.08em;color:var(--white)}
+  .sec-head a{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--gold);padding-bottom:3px}
+  .divider{display:flex;align-items:center;gap:14px;color:var(--gold);margin-bottom:10px}
+  .divider::before,.divider::after{content:"";height:1px;width:36px;background:var(--gold);opacity:.6}
+
+  /* Populära kollektioner */
+  .collections{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .coll-img{aspect-ratio:1/1;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+  .coll-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .coll:hover .coll-img img{transform:scale(1.05)}
+  .coll p{margin-top:12px;text-align:center;font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+
+  /* Feature-block + produktgrid */
+  .feature{display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:start}
+  .feature-text{position:sticky;top:110px;padding:36px 28px;background:var(--bg-2);border:1px solid var(--line)}
+  .feature-text h2{font-family:var(--serif);font-size:28px;font-weight:600;letter-spacing:.06em;color:var(--white);margin:10px 0 10px}
+  .feature-text p{color:var(--muted)}
+  .feature-text strong{display:block;margin-top:14px;font-family:var(--serif);color:var(--gold-2);font-size:18px;letter-spacing:.06em}
+  .feature-text .btn{margin-top:14px;width:100%}
+  .feature-text .btn:first-of-type{margin-top:24px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line)}
+  .card-img{position:relative;aspect-ratio:3/4;overflow:hidden;background:#0f0e0c}
+  .card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s, transform .6s}
+  .card-img img.alt{opacity:0}
+  .card:hover .card-img img.alt{opacity:1}
+  .card:hover .card-img img{transform:scale(1.03)}
+  .tags{position:absolute;top:12px;left:12px;display:flex;gap:6px;z-index:2}
+  .tag{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;background:var(--gold);color:#17130c}
+  .tag.dark{background:#000;color:var(--gold-2);border:1px solid var(--gold)}
+  .card-body{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+  .card-eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .card h3{font-size:15.5px;font-weight:600;margin:6px 0 8px;color:var(--white)}
+  .card p.desc{color:var(--muted);font-size:13.5px;margin-bottom:12px}
+  .meta{font-size:12.5px;color:var(--muted);margin-bottom:16px}
+  .meta b{color:var(--cream);font-weight:500}
+  .buy{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+  .buy .btn{height:44px;width:100%;padding:0 12px;font-size:11.5px}
+  .dm{display:flex;gap:8px}
+  .dm a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;height:38px;border:1px solid var(--line);font-size:12px;font-weight:500;color:var(--muted);transition:.2s}
+  .dm a:hover{border-color:var(--gold);color:var(--cream)}
+  .dm .icon{width:15px;height:15px}
+
+  /* Så beställer du */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .step{padding:30px 24px;border:1px solid var(--line);position:relative}
+  .step .num{font-family:var(--serif);font-size:34px;color:var(--gold);line-height:1;margin-bottom:14px}
+  .step h3{font-family:var(--serif);font-weight:600;letter-spacing:.1em;font-size:15px;color:var(--white);margin-bottom:6px}
+  .step p{color:var(--muted);font-size:14px}
+
+  /* Om oss */
+  .about{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .about-img{position:relative;aspect-ratio:4/5;max-height:560px;overflow:hidden;border:1px solid var(--line)}
+  .about-img img{width:100%;height:100%;object-fit:cover}
+  .about h2{font-family:var(--serif);font-size:clamp(26px,3.4vw,40px);font-weight:600;letter-spacing:.06em;color:var(--white);margin:14px 0 18px;line-height:1.15}
+  .about p{color:var(--muted);margin-bottom:14px;max-width:520px}
+  .about .quote{font-family:var(--serif);color:var(--gold-2);letter-spacing:.2em;font-size:15px;margin-top:24px}
+
+  /* Socialt */
+  .social-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .social-strip a{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--card)}
+  .social-strip img{width:100%;height:100%;object-fit:cover;transition:transform .5s,opacity .3s}
+  .social-strip a:hover img{transform:scale(1.06);opacity:.7}
+
+  /* Footer */
+  footer{border-top:1px solid var(--line);padding:64px 0 28px;background:#080706}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+  .foot img{width:84px;height:84px;margin-bottom:14px}
+  .foot h4{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  .foot ul{list-style:none;display:grid;gap:9px;color:var(--muted);font-size:14px}
+  .foot ul a{display:inline-flex;align-items:center;gap:9px}
+  .foot ul a:hover{color:var(--cream)}
+  .foot ul .icon{width:16px;height:16px}
+  .foot p{color:var(--muted);font-size:14px}
+  .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:48px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+
+  /* Mobilmeny */
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .3s;z-index:60}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .mobile-nav{position:fixed;inset:0 auto 0 0;width:min(320px,85%);background:var(--bg-2);border-right:1px solid var(--line);z-index:70;transform:translateX(-100%);transition:transform .35s;padding:22px}
+  .mobile-nav.on{transform:none}
+  .mobile-nav a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+  .x{position:absolute;top:12px;right:12px;width:36px;height:36px;display:grid;place-items:center}
+
+  /* Responsivt */
+  @media (max-width:1020px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .feature{grid-template-columns:1fr}
+    .feature-text{position:static}
+    nav.main{display:none}
+    .burger{display:block}
+    .usp li:nth-child(4){display:none}
+  }
+  @media (max-width:820px){
+    .head{height:70px}
+    .logo img{width:48px;height:48px}
+    .logo span{display:none}
+    .hero{grid-template-columns:1fr;min-height:0}
+    .hero-img{height:380px;order:-1}
+    .hero-img::after{background:linear-gradient(0deg,var(--bg) 0%,transparent 40%)}
+    .hero-text{padding:36px 16px 48px}
+    .hero-img img.hero-seal{width:84px;height:84px;right:16px;bottom:16px}
+    .collections{grid-template-columns:repeat(2,1fr)}
+    .about-grid{grid-template-columns:1fr;gap:32px}
+    .steps{grid-template-columns:1fr}
+    .foot{grid-template-columns:1fr 1fr}
+    .social-strip{grid-template-columns:repeat(3,1fr)}
+    .social-strip a:nth-child(n+4){display:none}
+    .usp ul{gap:6px 22px}
+    .usp li:nth-child(n+3){display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:520px){
+    .grid{grid-template-columns:1fr}
+    .foot{grid-template-columns:1fr}
+    .tools{gap:12px}
+  }
+</style>
+</head>
+<body>
+
+<!-- SVG-ikoner -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21 8 9l4-6 4 6z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 5 5.5 5"/></symbol>
+</svg>
+
+<!-- USP-bar -->
+<div class="usp">
+  <ul>
+    <li><svg class="icon"><use href="#i-flag"/></svg>Svensk design sedan 2026</li>
+    <li><svg class="icon"><use href="#i-tag"/></svg>Köp tryggt via Vinted</li>
+    <li><svg class="icon"><use href="#i-box"/></svg>Handpackat med tackkort</li>
+    <li><svg class="icon"><use href="#i-gem"/></svg>Begränsade upplagor</li>
+  </ul>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="wrap head">
+    <div>
+      <nav class="main">
+        <a href="#produkter">Produkter</a>
+        <a href="#bestalla">Så beställer du</a>
+        <a href="#om-oss">Om oss</a>
+      </nav>
+      <button class="burger" aria-label="Meny" onclick="toggleNav(true)"><svg class="icon"><use href="#i-menu"/></svg></button>
+    </div>
+    <a class="logo" href="#"><img src="bilder/logo.png" alt="Velvet &amp; Vibe"><span>VELVET &amp; VIBE</span></a>
+    <div class="tools">
+      <a class="js-vinted" href="#" target="_blank" rel="noopener" aria-label="Vinted" title="Vinted"><svg class="icon"><use href="#i-tag"/></svg></a>
+      <a class="js-ig" href="#" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg class="icon"><use href="#i-ig"/></svg></a>
+      <a class="js-tt" href="#" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg class="icon"><use href="#i-tt"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<div class="scrim" id="scrim" onclick="toggleNav(false)"></div>
+<nav class="mobile-nav" id="mnav">
+  <button class="x" onclick="toggleNav(false)" aria-label="Stäng"><svg class="icon"><use href="#i-x"/></svg></button>
+  <img src="bilder/logo.png" alt="" style="width:70px;margin-bottom:18px">
+  <a href="#produkter" onclick="toggleNav(false)">Produkter</a>
+  <a href="#bestalla" onclick="toggleNav(false)">Så beställer du</a>
+  <a href="#om-oss" onclick="toggleNav(false)">Om oss</a>
+  <a class="js-vinted" href="#" target="_blank" rel="noopener">Vinted</a>
+  <a class="js-ig" href="#" target="_blank" rel="noopener">Instagram</a>
+  <a class="js-tt" href="#" target="_blank" rel="noopener">TikTok</a>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-text">
+    <span class="eyebrow">Ny kollektion · Höst 2026</span>
+    <h1>It's a <em>lifestyle</em>.<br>Inte bara en keps.</h1>
+    <p>Egendesignade truckerkepsar, mössor, flätade bälten och snart våra första hoodies. Svensk design med fokus på kvalitet, stil och detaljer.</p>
+    <div class="btns">
+      <a class="btn btn-gold" href="#produkter">Se produkterna</a>
+      <a class="btn btn-ghost js-vinted" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-tag"/></svg>Till Vinted</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="bilder/keps-ljusbla-paket.jpg" alt="Ljusblå truckerkeps med Velvet & Vibe-tryck, packad med tackkort">
+    <img class="hero-seal" src="bilder/logo.png" alt="">
+  </div>
+</div>
+
+<!-- Populära kollektioner -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="divider serif">✦</div>
+        <h2>Populära kollektioner</h2>
+      </div>
+      <a href="#produkter">Visa alla</a>
+    </div>
+    <div class="collections">
+      <a class="coll" href="#produkter"><div class="coll-img"><img src="bilder/keps-rosa.jpg" alt=""></div><p>Kepsar</p></a>
+      <a class="coll" href="#produkter"><div class="coll-img"><img src="bilder/mossa.svg" alt=""></div><p>Mössor</p></a>
+      <a class="coll" href="#produkter"><div class="coll-img"><img src="bilder/balte-svart.jpg" alt=""></div><p>Bälten</p></a>
+      <a class="coll" href="#produkter"><div class="coll-img"><img src="bilder/hoodie-fram.jpg" alt=""></div><p>Hoodies</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- Feature + produkter -->
+<section id="produkter" style="padding-top:0">
+  <div class="wrap feature">
+    <aside class="feature-text">
+      <span class="eyebrow">Velvet &amp; Vibe</span>
+      <h2>Våra favoriter</h2>
+      <p>Våra populäraste produkter just nu. Köp direkt på Vinted, eller skriv till oss om du har frågor.</p>
+      <strong>Begränsade upplagor</strong>
+      <a class="btn btn-gold js-vinted" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-tag"/></svg>Handla på Vinted</a>
+      <a class="btn btn-ghost js-ig" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ig"/></svg>Skriv på Instagram</a>
+    </aside>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- Så beställer du -->
+<section id="bestalla" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="divider serif">✦</div><h2>Så beställer du</h2></div></div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Välj favorit</h3><p>Hitta den produkt du gillar här på sidan.</p></div>
+      <div class="step"><div class="num">2</div><h3>Köp på Vinted</h3><p>Klicka på ”Köp på Vinted” och slutför köpet där. Har du frågor? Skriv till oss på Instagram eller TikTok.</p></div>
+      <div class="step"><div class="num">3</div><h3>Vi packar och skickar</h3><p>Varje order packas för hand, med ett personligt tackkort i paketet.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Om oss -->
+<section class="about" id="om-oss">
+  <div class="wrap about-grid">
+    <div class="about-img"><img src="bilder/logo-silhuett.jpg" alt="Velvet & Vibe-siluetten som pryder kepsarna"></div>
+    <div>
+      <span class="eyebrow">Om oss</span>
+      <h2>Svenskt varumärke<br>sedan 2026</h2>
+      <p>Vi designar egna kepsar med fokus på kvalitet, stil och unik design. Varje order packas för hand, med ett personligt tackkort i paketet.</p>
+      <p>Nu tar vi nästa steg: våra första hoodies är på väg, med emblemet på bröstet och vårt motto på ryggen.</p>
+      <div class="quote">— IT'S A LIFESTYLE —</div>
+      <div class="btns"><a class="btn btn-ghost js-tt" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-tt"/></svg>Följ oss på TikTok</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Socialt -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="divider serif">✦</div><h2>Följ oss</h2></div>
+      <a class="js-ig" href="#" target="_blank" rel="noopener">@velvetvibe2013</a>
+    </div>
+    <div class="social-strip">
+      <a class="js-ig" href="#" target="_blank" rel="noopener"><img src="bilder/keps-ljusbla.jpg" alt=""></a>
+      <a class="js-ig" href="#" target="_blank" rel="noopener"><img src="bilder/balte-svart.jpg" alt=""></a>
+      <a class="js-ig" href="#" target="_blank" rel="noopener"><img src="bilder/keps-rosa.jpg" alt=""></a>
+      <a class="js-ig" href="#" target="_blank" rel="noopener"><img src="bilder/hoodie-bak.jpg" alt=""></a>
+      <a class="js-ig" href="#" target="_blank" rel="noopener"><img src="bilder/keps-ljusbla-paket.jpg" alt=""></a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img src="bilder/logo.png" alt="Velvet &amp; Vibe">
+        <p>Svenskt varumärke sedan 2026. Egen design med fokus på kvalitet och stil.</p>
+      </div>
+      <div>
+        <h4>Handla</h4>
+        <ul>
+          <li><a class="js-vinted" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-tag"/></svg>Vinted</a></li>
+          <li><a href="#bestalla">Så beställer du</a></li>
+          <li><a href="#produkter">Alla produkter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Följ &amp; kontakt</h4>
+        <ul>
+          <li><a class="js-ig" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ig"/></svg>Instagram</a></li>
+          <li><a class="js-tt" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-tt"/></svg>TikTok</a></li>
+          <li><a class="js-ig" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-chat"/></svg>Frågor? Skriv ett DM</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal"><span>© 2026 Velvet &amp; Vibe</span><span>Svensk design · Sverige</span></div>
+  </div>
+</footer>
+
+<script>
+/* ===== LÄNKAR – byt VINTED till rätt profillänk ===== */
+const LINKS = {
+  VINTED:    'https://www.vinted.se/member/247874460',
+  INSTAGRAM: 'https://www.instagram.com/velvetvibe2013/',
+  TIKTOK:    'https://www.tiktok.com/@velvetvibe93',
+};
+
+/* ===== PRODUKTER – ändra namn, text och storlekar här =====
+   vinted: länk till produktens egen annons (lämna tom för att länka till profilen). */
+const products = [
+  { id:'keps-rosa',    cat:'Truckerkeps', name:'Truckerkeps – Rosa',     desc:'Rosa och vit truckerkeps med vår siluett på framsidan.', size:'One size',     img:'bilder/keps-rosa.jpg',    alt:null, tags:['Bästsäljare'], vinted:'' },
+  { id:'keps-ljusbla', cat:'Truckerkeps', name:'Truckerkeps – Ljusblå',  desc:'Ljusblå och vit truckerkeps med vår siluett på framsidan.', size:'One size',   img:'bilder/keps-ljusbla.jpg', alt:'bilder/keps-ljusbla-paket.jpg', tags:['Bästsäljare'], vinted:'' },
+  { id:'mossa-svart',  cat:'Mössa',       name:'Mössa – Svart, emblem',  desc:'Svart mössa med Velvet & Vibe-emblemet.', size:'One size',                   img:'bilder/mossa.svg',        alt:null, tags:['Nyhet'], vinted:'' },
+  { id:'balte-svart',  cat:'Bälte',       name:'Flätat bälte – Svart',   desc:'Flätat, stretchigt bälte med detaljer i läder.', size:'Fråga om längd',      img:'bilder/balte-svart.jpg',  alt:null, tags:[], vinted:'' },
+  { id:'hoodie-svart', cat:'Hoodie',      name:'Hoodie – Svart, emblem', desc:'Emblemet på bröstet, ”Velvet & Vibe – It\'s a lifestyle” på ryggen.', size:'S–XXL', img:'bilder/hoodie-fram.jpg', alt:'bilder/hoodie-bak.jpg', tags:['Kommer snart'], soon:true, vinted:'' },
+];
+
+function renderGrid(){
+  document.getElementById('grid').innerHTML = products.map(p => {
+    const tags = p.tags.map(t => `<span class="tag ${t==='Kommer snart'?'dark':''}">${t}</span>`).join('');
+    const main = p.soon
+      ? `<a class="btn btn-ghost js-ig" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ig"/></svg>Följ för släppet</a>`
+      : `<a class="btn btn-gold" href="${p.vinted || LINKS.VINTED}" target="_blank" rel="noopener"><svg class="icon"><use href="#i-tag"/></svg>Köp på Vinted</a>`;
+    return `<article class="card">
+      <div class="card-img"><div class="tags">${tags}</div>
+        <img src="${p.img}" alt="${p.name}" loading="lazy">${p.alt?`<img class="alt" src="${p.alt}" alt="" loading="lazy">`:''}</div>
+      <div class="card-body">
+        <span class="card-eyebrow">${p.cat}</span>
+        <h3>${p.name}</h3>
+        <p class="desc">${p.desc}</p>
+        <div class="meta">Storlek: <b>${p.size}</b></div>
+        <div class="buy">${main}
+          <div class="dm">
+            <a class="js-ig" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-ig"/></svg>Instagram</a>
+            <a class="js-tt" href="#" target="_blank" rel="noopener"><svg class="icon"><use href="#i-tt"/></svg>TikTok</a>
+          </div>
+        </div>
+      </div></article>`;
+  }).join('');
+}
+
+function applyLinks(){
+  document.querySelectorAll('.js-vinted').forEach(a => a.href = LINKS.VINTED);
+  document.querySelectorAll('.js-ig').forEach(a => a.href = LINKS.INSTAGRAM);
+  document.querySelectorAll('.js-tt').forEach(a => a.href = LINKS.TIKTOK);
+}
+
+function toggleNav(on){
+  document.getElementById('mnav').classList.toggle('on', on);
+  document.getElementById('scrim').classList.toggle('on', on);
+}
+
+renderGrid(); applyLinks();
+</script>
+</body>
+</html>
